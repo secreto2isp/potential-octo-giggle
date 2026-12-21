@@ -1,0 +1,1046 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/edex_bg"
+    android:orientation="vertical">
+
+    <!-- Compact Top Header (Tap Ring to Sync & Pulse) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="10dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/hud_card_bg"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="8dp">
+
+        <com.edex.jarviscall.JarvisRingView
+            android:id="@+id/jarvisRingMain"
+            android:layout_width="38dp"
+            android:layout_height="38dp" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.1"
+                android:text="J.A.R.V.I.S."
+                android:textColor="@color/edex_cyan"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvServiceStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="monospace"
+                android:singleLine="true"
+                android:text="STATUS: STANDBY"
+                android:textColor="@color/edex_muted"
+                android:textSize="9.5sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:gravity="end"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvClockIst"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:text="00:00:00 IST"
+                android:textColor="@color/edex_white"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvPcMetrics"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:text="PC: TAP RING TO SYNC"
+                android:textColor="@color/edex_muted"
+                android:textSize="9.5sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnOpenSetup"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:background="@drawable/hud_btn_cyan"
+            android:fontFamily="monospace"
+            android:minWidth="0dp"
+            android:padding="0dp"
+            android:text="⚙"
+            android:textColor="@color/edex_cyan"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+    <!-- Main Tab Viewport -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="10dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1">
+
+        <!-- TAB 1: MOBILE + SYNCED CHAT -->
+        <LinearLayout
+            android:id="@+id/tabChat"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/hud_card_bg"
+            android:orientation="vertical"
+            android:padding="10dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingBottom="6dp">
+
+                <Button
+                    android:id="@+id/btnToggleAiMode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:background="@drawable/hud_chip_bg"
+                    android:fontFamily="monospace"
+                    android:minWidth="0dp"
+                    android:paddingHorizontal="10dp"
+                    android:text="AI: MOBILE GEMINI"
+                    android:textColor="@color/edex_cyan"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnToggleAutoSpeak"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/hud_chip_bg"
+                    android:fontFamily="monospace"
+                    android:minWidth="0dp"
+                    android:paddingHorizontal="8dp"
+                    android:text="VOICE: ON"
+                    android:textColor="@color/edex_green"
+                    android:textSize="10sp" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <Button
+                    android:id="@+id/btnClearChat"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:background="@drawable/hud_chip_bg"
+                    android:fontFamily="monospace"
+                    android:minWidth="0dp"
+                    android:paddingHorizontal="8dp"
+                    android:text="CLR"
+                    android:textColor="@color/edex_muted"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <ScrollView
+                android:id="@+id/scrollChat"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:fillViewport="true">
+
+                <LinearLayout
+                    android:id="@+id/llChatMessages"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingVertical="4dp" />
+            </ScrollView>
+
+            <!-- Quick Action Chips -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/chipMakeTask"
+                        android:layout_width="wrap_content"
+                        android:layout_height="28dp"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/hud_chip_bg"
+                        android:fontFamily="monospace"
+                        android:minWidth="0dp"
+                        android:paddingHorizontal="10dp"
+                        android:text="+ Task"
+                        android:textAllCaps="false"
+                        android:textColor="@color/edex_green"
+                        android:textSize="10.5sp" />
+
+                    <Button
+                        android:id="@+id/chipExplain"
+                        android:layout_width="wrap_content"
+                        android:layout_height="28dp"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/hud_chip_bg"
+                        android:fontFamily="monospace"
+                        android:minWidth="0dp"
+                        android:paddingHorizontal="10dp"
+                        android:text="Explain"
+                        android:textAllCaps="false"
+                        android:textColor="@color/edex_cyan"
+                        android:textSize="10.5sp" />
+
+                    <Button
+                        android:id="@+id/chipFocus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="28dp"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/hud_chip_bg"
+                        android:fontFamily="monospace"
+                        android:minWidth="0dp"
+                        android:paddingHorizontal="10dp"
+                        android:text="Focus 25m"
+                        android:textAllCaps="false"
+                        android:textColor="@color/edex_amber"
+                        android:textSize="10.5sp" />
+
+                    <Button
+                        android:id="@+id/chipCloseEdex"
+                        android:layout_width="wrap_content"
+                        android:layout_height="28dp"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/hud_chip_bg"
+                        android:fontFamily="monospace"
+                        android:minWidth="0dp"
+                        android:paddingHorizontal="10dp"
+                        android:text="Close eDEX"
+                        android:textAllCaps="false"
+                        android:textColor="@color/edex_red"
+                        android:textSize="10.5sp" />
+
+                    <Button
+                        android:id="@+id/chipLockPc"
+                        android:layout_width="wrap_content"
+                        android:layout_height="28dp"
+                        android:background="@drawable/hud_chip_bg"
+                        android:fontFamily="monospace"
+                        android:minWidth="0dp"
+                        android:paddingHorizontal="10dp"
+                        android:text="Lock PC"
+                        android:textAllCaps="false"
+                        android:textColor="@color/edex_amber"
+                        android:textSize="10.5sp" />
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <!-- Mic + Input + Send -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnMicChat"
+                    android:layout_width="42dp"
+                    android:layout_height="44dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/hud_btn_accept"
+                    android:minWidth="0dp"
+                    android:padding="0dp"
+                    android:text="🎤"
+                    android:textSize="16sp" />
+
+                <EditText
+                    android:id="@+id/etChatInput"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/hud_card_bg"
+                    android:fontFamily="monospace"
+                    android:hint="Ask JARVIS or give command..."
+                    android:imeOptions="actionSend"
+                    android:inputType="textCapSentences"
+                    android:paddingHorizontal="10dp"
+                    android:singleLine="true"
+                    android:textColor="@color/edex_white"
+                    android:textColorHint="@color/edex_muted"
+                    android:textSize="12.5sp" />
+
+                <Button
+                    android:id="@+id/btnSendChat"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/hud_btn_cyan"
+                    android:fontFamily="monospace"
+                    android:minWidth="0dp"
+                    android:paddingHorizontal="14dp"
+                    android:text="SEND"
+                    android:textColor="@color/edex_cyan"
+                    android:textSize="11.5sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- TAB 2: TASKS CHECKLIST (Interactive Strike-Through + Progress Bar) -->
+        <LinearLayout
+            android:id="@+id/tabTasks"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/hud_card_bg"
+            android:orientation="vertical"
+            android:padding="12dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvTaskProgress"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="monospace"
+                    android:text="TASKS // 0 / 0 COMPLETED"
+                    android:textColor="@color/edex_cyan"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnClearDoneTasks"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:background="@drawable/hud_chip_bg"
+                    android:fontFamily="monospace"
+                    android:minWidth="0dp"
+                    android:paddingHorizontal="10dp"
+                    android:text="CLEAR DONE"
+                    android:textColor="@color/edex_muted"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <ProgressBar
+                android:id="@+id/pbTaskProgress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="5dp"
+                android:layout_marginTop="8dp"
+                android:max="100"
+                android:progress="0"
+                android:progressBackgroundTint="#13293D"
+                android:progressTint="#36E28A" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/etTaskInput"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/hud_card_bg"
+                    android:fontFamily="monospace"
+                    android:hint="New task (tap to cross off)..."
+                    android:imeOptions="actionDone"
+                    android:inputType="textCapSentences"
+                    android:paddingHorizontal="10dp"
+                    android:singleLine="true"
+                    android:textColor="@color/edex_white"
+                    android:textColorHint="@color/edex_muted"
+                    android:textSize="12.5sp" />
+
+                <Button
+                    android:id="@+id/btnAddTask"
+                    android:layout_width="wrap_content"
+                    android:layout_height="42dp"
+                    android:background="@drawable/hud_btn_accept"
+                    android:fontFamily="monospace"
+                    android:minWidth="0dp"
+                    android:paddingHorizontal="14dp"
+                    android:text="+ ADD"
+                    android:textColor="@color/edex_green"
+                    android:textSize="11.5sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="10dp"
+                android:layout_weight="1">
+
+                <LinearLayout
+                    android:id="@+id/llTasksList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </ScrollView>
+        </LinearLayout>
+
+        <!-- TAB 3: REMINDERS (ONLINE + OFFLINE ALARM BACKUP) -->
+        <LinearLayout
+            android:id="@+id/tabReminders"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/hud_card_bg"
+            android:orientation="vertical"
+            android:padding="12dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="monospace"
+                    android:text="IST REMINDERS // OFFLINE ARMED"
+                    android:textColor="@color/edex_cyan"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnSyncReminders"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:background="@drawable/hud_btn_cyan"
+                    android:fontFamily="monospace"
+                    android:minWidth="0dp"
+                    android:paddingHorizontal="10dp"
+                    android:text="SYNC"
+                    android:textColor="@color/edex_cyan"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/etRemMessage"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/hud_card_bg"
+                android:fontFamily="monospace"
+                android:hint="Reminder (e.g. Call Mom, Lunch)"
+                android:inputType="textCapSentences"
+                android:paddingHorizontal="12dp"
+                android:singleLine="true"
+                android:textColor="@color/edex_white"
+                android:textColorHint="@color/edex_muted"
+                android:textSize="13sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnPickRemTime"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/hud_btn_cyan"
+                    android:fontFamily="monospace"
+                    android:text="TIME: 09:00 PM IST"
+                    android:textColor="@color/edex_white"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnAddReminder"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:background="@drawable/hud_btn_accept"
+                    android:fontFamily="monospace"
+                    android:paddingHorizontal="16dp"
+                    android:text="+ ADD"
+                    android:textColor="@color/edex_green"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="10dp"
+                android:layout_weight="1">
+
+                <LinearLayout
+                    android:id="@+id/llRemindersList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </ScrollView>
+        </LinearLayout>
+
+        <!-- TAB 4: PC & JARVIS REMOTE CONTROL -->
+        <ScrollView
+            android:id="@+id/tabControl"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/hud_card_bg"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="monospace"
+                            android:text="HOME PC TELEMETRY"
+                            android:textColor="@color/edex_cyan"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                        <Button
+                            android:id="@+id/btnCtrlSync"
+                            android:layout_width="wrap_content"
+                            android:layout_height="28dp"
+                            android:background="@drawable/hud_btn_cyan"
+                            android:fontFamily="monospace"
+                            android:minWidth="0dp"
+                            android:paddingHorizontal="12dp"
+                            android:text="SYNC NOW"
+                            android:textColor="@color/edex_cyan"
+                            android:textSize="10sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvCtrlTelemetry"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="monospace"
+                        android:lineSpacingExtra="4dp"
+                        android:text="Tap SYNC NOW to check home PC status."
+                        android:textColor="@color/edex_white"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/hud_card_bg"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="monospace"
+                        android:text="SYSTEM &amp; J.A.R.V.I.S."
+                        android:textColor="@color/edex_cyan"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btnCtrlOpenJarvis"
+                            android:layout_width="0dp"
+                            android:layout_height="42dp"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/hud_btn_cyan"
+                            android:fontFamily="monospace"
+                            android:text="OPEN JARVIS"
+                            android:textColor="@color/edex_cyan"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                        <Button
+                            android:id="@+id/btnCtrlCloseJarvis"
+                            android:layout_width="0dp"
+                            android:layout_height="42dp"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/hud_btn_decline"
+                            android:fontFamily="monospace"
+                            android:text="CLOSE JARVIS"
+                            android:textColor="@color/edex_amber"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btnCtrlMuteMic"
+                            android:layout_width="0dp"
+                            android:layout_height="42dp"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/hud_btn_cyan"
+                            android:fontFamily="monospace"
+                            android:text="MUTE PC MIC"
+                            android:textColor="@color/edex_cyan"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                        <Button
+                            android:id="@+id/btnCtrlUnmuteMic"
+                            android:layout_width="0dp"
+                            android:layout_height="42dp"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/hud_btn_accept"
+                            android:fontFamily="monospace"
+                            android:text="UNMUTE MIC"
+                            android:textColor="@color/edex_green"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btnCtrlLockPc"
+                            android:layout_width="0dp"
+                            android:layout_height="42dp"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/hud_btn_cyan"
+                            android:fontFamily="monospace"
+                            android:text="LOCK PC"
+                            android:textColor="@color/edex_amber"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                        <Button
+                            android:id="@+id/btnCtrlCloseEdex"
+                            android:layout_width="0dp"
+                            android:layout_height="42dp"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/hud_btn_decline"
+                            android:fontFamily="monospace"
+                            android:text="CLOSE eDEX-UI"
+                            android:textColor="@color/edex_red"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/hud_card_bg"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="monospace"
+                        android:text="MODES, FOCUS &amp; CHRONO"
+                        android:textColor="@color/edex_cyan"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btnModeGlobe"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_marginEnd="4dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/hud_btn_cyan"
+                            android:fontFamily="monospace"
+                            android:text="GLOBE"
+                            android:textColor="@color/edex_cyan"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                        <Button
+                            android:id="@+id/btnModeCrypto"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_marginHorizontal="4dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/hud_btn_cyan"
+                            android:fontFamily="monospace"
+                            android:text="CRYPTO"
+                            android:textColor="@color/edex_cyan"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                        <Button
+                            android:id="@+id/btnModeChrono"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_marginStart="4dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/hud_btn_cyan"
+                            android:fontFamily="monospace"
+                            android:text="CHRONO"
+                            android:textColor="@color/edex_cyan"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btnFocus25m"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_marginEnd="4dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/hud_btn_cyan"
+                            android:fontFamily="monospace"
+                            android:text="25M FOCUS"
+                            android:textColor="@color/edex_amber"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                        <Button
+                            android:id="@+id/btnStopwatch"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_marginHorizontal="4dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/hud_btn_cyan"
+                            android:fontFamily="monospace"
+                            android:text="STOPWATCH"
+                            android:textColor="@color/edex_white"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                        <Button
+                            android:id="@+id/btnCtrlTestRing"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_marginStart="4dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/hud_btn_accept"
+                            android:fontFamily="monospace"
+                            android:text="TEST RING"
+                            android:textColor="@color/edex_green"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- SETUP PANEL (Opened via top-right ⚙ Gear button) -->
+        <ScrollView
+            android:id="@+id/tabSetup"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Standalone Mobile Gemini API Key Card -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/hud_card_bg"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="monospace"
+                        android:text="MOBILE J.A.R.V.I.S. (GEMINI API KEY)"
+                        android:textColor="@color/edex_cyan"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="monospace"
+                        android:text="Uses Gemini 3.5 Flash-Lite directly on your phone even if your PC is off, while syncing commands to eDEX-UI."
+                        android:textColor="@color/edex_muted"
+                        android:textSize="10.5sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <EditText
+                            android:id="@+id/etGeminiKey"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/hud_card_bg"
+                            android:fontFamily="monospace"
+                            android:hint="AIza..."
+                            android:inputType="textPassword"
+                            android:paddingHorizontal="12dp"
+                            android:singleLine="true"
+                            android:textColor="@color/edex_white"
+                            android:textColorHint="@color/edex_muted"
+                            android:textSize="13sp" />
+
+                        <Button
+                            android:id="@+id/btnSaveGeminiKey"
+                            android:layout_width="wrap_content"
+                            android:layout_height="44dp"
+                            android:background="@drawable/hud_btn_accept"
+                            android:fontFamily="monospace"
+                            android:paddingHorizontal="14dp"
+                            android:text="SAVE KEY"
+                            android:textColor="@color/edex_green"
+                            android:textSize="11.5sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- PC Bridge Secret Topic -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/hud_card_bg"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="monospace"
+                        android:text="PC SYNC CHANNEL (NTFY.SH)"
+                        android:textColor="@color/edex_cyan"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <EditText
+                        android:id="@+id/etTopic"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/hud_card_bg"
+                        android:fontFamily="monospace"
+                        android:hint="e.g. anshul_jarvis_7492"
+                        android:inputType="textNoSuggestions"
+                        android:paddingHorizontal="12dp"
+                        android:singleLine="true"
+                        android:textColor="@color/edex_white"
+                        android:textColorHint="@color/edex_muted"
+                        android:textSize="13.5sp" />
+
+                    <Button
+                        android:id="@+id/btnToggleService"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/hud_btn_cyan"
+                        android:fontFamily="monospace"
+                        android:text="SAVE &amp; ARM LISTENER"
+                        android:textColor="@color/edex_cyan"
+                        android:textSize="12.5sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Permissions & Test -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/hud_card_bg"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="monospace"
+                        android:text="PERMISSIONS &amp; CALL TEST"
+                        android:textColor="@color/edex_cyan"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btnBatteryOpt"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/hud_btn_cyan"
+                        android:fontFamily="monospace"
+                        android:text="ALLOW BACKGROUND (BATTERY)"
+                        android:textColor="@color/edex_cyan"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btnOverlayPerm"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/hud_btn_cyan"
+                        android:fontFamily="monospace"
+                        android:text="ENABLE APPEAR ON TOP (LOCK SCREEN)"
+                        android:textColor="@color/edex_amber"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btnTestCall"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/hud_btn_accept"
+                        android:fontFamily="monospace"
+                        android:text="PREVIEW INCOMING CALL SCREEN"
+                        android:textColor="@color/edex_green"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
+
+    <!-- Bottom 4-Tab Navigation -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_margin="10dp"
+        android:background="@drawable/hud_card_bg"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:padding="4dp">
+
+        <Button
+            android:id="@+id/navChat"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="3dp"
+            android:layout_weight="1"
+            android:background="@drawable/hud_tab_active"
+            android:fontFamily="monospace"
+            android:text="CHAT"
+            android:textColor="@color/edex_cyan"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/navTasks"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginHorizontal="3dp"
+            android:layout_weight="1"
+            android:background="@drawable/hud_tab_idle"
+            android:fontFamily="monospace"
+            android:text="TASKS"
+            android:textColor="@color/edex_muted"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/navReminders"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginHorizontal="3dp"
+            android:layout_weight="1"
+            android:background="@drawable/hud_tab_idle"
+            android:fontFamily="monospace"
+            android:text="REMIND"
+            android:textColor="@color/edex_muted"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/navControl"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="3dp"
+            android:layout_weight="1"
+            android:background="@drawable/hud_tab_idle"
+            android:fontFamily="monospace"
+            android:text="CTRL"
+            android:textColor="@color/edex_muted"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>
